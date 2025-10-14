@@ -1,27 +1,18 @@
 import React from "react";
-import movieDetailData from "../data/movieDetailData.json";
+import { useParams } from "react-router-dom";
+import movieListData from "../data/movieListData.json";
 
 const MovieDetail = () => {
-  const baseUrl = "https://image.tmdb.org/t/p/w500";
-  const movie = movieDetailData;
+  const { id } = useParams();
+  const movie = movieListData.find((m) => m.id.toString() === id);
+
+  if (!movie) return <h2>Movie not found</h2>;
 
   return (
     <div>
       <h1>{movie.title}</h1>
-      <img
-        src={baseUrl + movie.poster_path}
-        alt={movie.title}
-        style={{ width: "300px" }}
-      />
-      <p>개봉일: {movie.release_date}</p>
-      <p>러닝타임: {movie.runtime}분</p>
-      <p>평점: {movie.vote_average}</p>
-      <p>{movie.overview}</p>
-      <ul>
-        {movie.genres.map((genre) => (
-          <li key={genre.id}>{genre.name}</li>
-        ))}
-      </ul>
+      <p>{movie.description}</p>
+      <img src={movie.poster} alt={movie.title} />
     </div>
   );
 };
