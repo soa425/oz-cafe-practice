@@ -9,6 +9,7 @@ const App = () => {
   return (
     <Layout>
       <Routes>
+        {/* 메인 페이지: MovieCard 목록 }
         <Route
           path="/"
           element={
@@ -19,7 +20,8 @@ const App = () => {
             </div>
           }
         />
-        <Route path="/details" element={<MovieDetail />} />
+        {/* 상세 페이지 */}
+        <Route path="/details/:id" element={<MovieDetail />} />
       </Routes>
     </Layout>
   );
